@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+@theme {
+  --animate-blink: blink 1s step-end infinite;
+
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
+@theme static {
+  --color-concrete: #ececec;
+}
+
+:root {
+  --font-heading: 'League Gothic', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+}
+
+@utility font-heading {
+  font-family: var(--font-heading);
+  /* League Gothic's width axis, narrowed to the reference's tightly condensed display caps */
+  font-stretch: 87%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: #000;
+  /* Light concrete: flat grey plus soft mottling, fine grain and sparse pits */
+  background-color: var(--color-concrete);
+  background-image: url('./assets/concrete.svg');
+}
